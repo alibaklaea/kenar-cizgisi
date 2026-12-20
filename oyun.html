@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="kc-surum" content="202612200918">
+<meta name="kc-surum" content="202612200923">
 <title>Kenar Çizgisi</title>
 <meta name="claude:search" content="Kenar Çizgisi, okul takımından başlayıp ücretli lisans kurslarıyla basamak basamak profesyonel futbola yükselen bir teknik direktör kariyer oyunu. Eski telefon oyunlarını andıran piksel ekranda haftayı ek iş, antrenman ve kurs arasında bölüştürür, oyuncuların kondisyon, moral ve sakatlıklarını yüz simgelerinden izler, diziliş ve oyun tarzı seçip ihtimale dayalı maçlar oynarsın. Retro mobil futbol menajerlik simülasyonu; tasarım belgesi de içinde.">
 <style>
@@ -503,59 +503,6 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
       sahneOn[key] = cv.toDataURL();
     }
     return '<img class="px" alt="" src="'.concat(sahneOn[key], '">');
-  }, skor2 = function(d) {
-    let a = 0, b = 0;
-    S.mac.log.forEach((e) => {
-      if (e.d < d && e.s === "gol") {
-        if (e.k === "biz") a++;
-        else b++;
-      }
-    });
-    return [a, b];
-  }, animYari2 = function(d1, d2, done) {
-    const M = S.mac, r = S.lig.tk[M.ri], ev = M.log.filter((e) => e.d >= d1 && e.d <= d2).sort((p, q) => p.d - q.d);
-    let [a, b] = skor2(d1), t = d1 - 1;
-    const ad1 = M.ev ? S.kulup : r.ad, ad2 = M.ev ? r.ad : S.kulup;
-    modal2('<div class="row" style="justify-content:space-between"><span class="mut">'.concat(TIERS[S.tier].lig, " · ").concat(d1 === 1 ? "1. YARI" : "2. YARI", '</span><b class="clock" id="dk">').concat(t < 1 ? 0 : t, '\'</b></div>\n   <div class="stage" id="stg"></div>\n   <div class="vs"><span>').concat(esc(ad1), '</span><b class="score" style="font-size:40px" id="sk">').concat(M.ev ? a : b, " - ").concat(M.ev ? b : a, "</b><span>").concat(esc(ad2), '</span></div>\n   <div id="olay" class="mut" style="min-height:24px;text-align:center">Hakem düdüğü çaldı.</div>\n   <button id="hizli">HIZLI ▶▶</button>'));
-    const stg = document.getElementById("stg");
-    const goster = (e) => {
-      const c = document.createElement("div");
-      c.className = "mc";
-      c.style.left = ri(0, 50) + "%";
-      c.style.top = ri(0, 120) + "px";
-      c.style.transform = "rotate(".concat(ri(-6, 6), "deg)");
-      c.innerHTML = sahne2(e.s || "sut", e.k || "biz");
-      stg.appendChild(c);
-      while (stg.children.length > 7) stg.firstChild.remove();
-      if (e.s === "gol") {
-        if (e.k === "biz") a++;
-        else b++;
-        const sk = document.getElementById("sk");
-        sk.textContent = "".concat(M.ev ? a : b, " - ").concat(M.ev ? b : a);
-        sk.classList.remove("flash");
-        void sk.offsetWidth;
-        sk.classList.add("flash");
-      }
-      const o = document.getElementById("olay");
-      o.textContent = "".concat(e.d, "' ").concat(e.t);
-      o.style.color = e.c === "g" ? "var(--g)" : e.c === "r" ? "var(--r)" : "";
-    };
-    const bitir = () => {
-      clearInterval(macTimer);
-      macTimer = null;
-      while (ev.length) goster(ev.shift());
-      document.getElementById("dk").textContent = d2 + "'";
-      setTimeout(done, 600);
-    };
-    const hiz = matchMedia("(prefers-reduced-motion: reduce)").matches ? 15 : 170;
-    clearInterval(macTimer);
-    macTimer = setInterval(() => {
-      t++;
-      document.getElementById("dk").textContent = t + "'";
-      while (ev.length && ev[0].d <= t) goster(ev.shift());
-      if (t >= d2) bitir();
-    }, hiz);
-    document.getElementById("hizli").onclick = bitir;
   }, ovr2 = function(p) {
     const w = WT[p.poz];
     let s = 0;
@@ -1004,7 +951,7 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   }, animYari2 = function(d1, d2, done) {
     const M = S.mac, r = S.lig.tk[M.ri];
     const ad1 = M.ev ? S.kulup : r.ad, ad2 = M.ev ? r.ad : S.kulup, skH = () => "".concat(M.ev ? M.a : M.b, " - ").concat(M.ev ? M.b : M.a);
-    modal2('<div class="row" style="justify-content:space-between"><span class="mut">'.concat(TIERS[S.tier].lig, " · ").concat(d1 < 46 ? "1. YARI" : "2. YARI", '</span><b class="clock" id="dk">').concat(M.t, '\'</b></div>\n   <div class="stage" id="stg"></div>\n   <div class="vs"><span>').concat(esc(ad1), '</span><b class="score" style="font-size:40px" id="sk">').concat(skH(), "</b><span>").concat(esc(ad2), '</span></div>\n   <div id="olay" class="mut" style="min-height:24px;text-align:center">').concat(M.t < 2 ? "Hakem düdüğü çaldı." : "Oyun devam ediyor.", '</div>\n   <div id="ist">').concat(istH2(), '</div>\n   <div class="row"><button id="hizli" style="flex:1">HIZLI ▶▶</button><button class="p" id="taktik" style="flex:1">TAKTİK ⏸</button></div>'));
+    modal2('<div class="row" style="justify-content:space-between"><span class="mut">'.concat(TIERS[S.tier].lig, " · ").concat(d1 < 46 ? "1. YARI" : "2. YARI", '</span><b class="clock" id="dk">').concat(M.t, '\'</b></div>\n   <div class="stage" id="stg"></div>\n   <div class="vs"><span>').concat(esc(ad1), '</span><b class="score" style="font-size:40px" id="sk">').concat(skH(), "</b><span>").concat(esc(ad2), '</span></div>\n   <div id="olay" class="mut" style="min-height:24px;text-align:center">').concat(M.t < 2 ? "Hakem düdüğü çaldı." : "Oyun devam ediyor.", '</div>\n   <div id="ist">').concat(istH2(), '</div>\n   <div class="row"><button id="hizli" style="flex:1">HIZLI ▶▶</button><button class="p" id="taktik" style="flex:1">TAKTİK ❚❚</button></div>'));
     const stg = document.getElementById("stg");
     const goster = (e) => {
       const c = document.createElement("div");
@@ -1920,7 +1867,7 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
     clearInterval(macTimer);
     if (S) kaydet2();
   };
-  var cerceve = cerceve2, px = px2, yuz = yuz2, hocaResim = hocaResim2, rng = rng2, fig = fig2, sahne = sahne2, skor = skor2, ovr = ovr2, oyuncu = oyuncu2, kadroUret = kadroUret2, eff = eff2, otoXI = otoXI2, xi = xi2, uyum = uyum2, dizMod = dizMod2, hucSav = hucSav2, rakHazir = rakHazir2, lamlar = lamlar2, bizGuc = bizGuc2, bizGucEski = bizGucEski2, takimAd = takimAd2, lig = lig2, lam = lam2, pois = pois2, pmf = pmf2, ihtimal = ihtimal2, sonrakiMac = sonrakiMac2, sirala = sirala2, tablo = tablo2, lisVar = lisVar2, enYuksekLis = enYuksekLis2, cap = cap2, repAd = repAd2, repEkle = repEkle2, xpEkle = xpEkle2, haber = haber2, kaydet = kaydet2, gider = gider2, yeni = yeni2, haftaOyna = haftaOyna2, sakat = sakat2, macBasla = macBasla2, macLam = macLam2, atan = atan2, dakika = dakika2, istH = istH2, animYari = animYari2, degistir = degistir2, degisimPanel = degisimPanel2, macBitir = macBitir2, haftaSon = haftaSon2, krediLimit = krediLimit2, krediAl = krediAl2, krediIsle = krediIsle2, kursBitir = kursBitir2, kursDurum = kursDurum2, kursKayit = kursKayit2, sezonSonu = sezonSonu2, yeniSezon = yeniSezon2, teklifKabul = teklifKabul2, olay = olay2, modal = modal2, kapat = kapat2, probBar = probBar2, logH = logH2, devreGoster = devreGoster2, ikinciYari = ikinciYari2, finalGoster = finalGoster2, oyuncuGoster = oyuncuGoster2, potGor = potGor2, guvenAd = guvenAd2, tahmin = tahmin2, fiyat = fiyat2, piyasaYenile = piyasaYenile2, secmeYenile = secmeYenile2, satinAl = satinAl2, birak = birak2, basariKontrol = basariKontrol2, spiker = spiker2, yorum = yorum2, raporGoster = raporGoster2, ozet = ozet2, finalEkran = finalEkran2, vTransfer = vTransfer2, rakRapor = rakRapor2, analizH = analizH2, ekipMaas = ekipMaas2, adayYenile = adayYenile2, iseAl = iseAl2, kov = kov2, ekipCalis = ekipCalis2, ghBedel = ghBedel2, ghKullan = ghKullan2, ghDagit = ghDagit2, oyTeklifUret = oyTeklifUret2, oyTeklifGoster = oyTeklifGoster2, sonraki = sonraki2, vEkip = vEkip2, bar1 = bar12, render = render2, macKart = macKart2, vAna = vAna2, vKadro = vKadro2, vTaktik = vTaktik2, vLig = vLig2, vKariyer = vKariyer2, vHoca = vHoca2, vPara = vPara2, vHaber = vHaber2, bagla = bagla2, baslangic = baslangic2, kaydir = kaydir2, start = start2, kaydetGuvenli = kaydetGuvenli2;
+  var cerceve = cerceve2, px = px2, yuz = yuz2, hocaResim = hocaResim2, rng = rng2, fig = fig2, sahne = sahne2, ovr = ovr2, oyuncu = oyuncu2, kadroUret = kadroUret2, eff = eff2, otoXI = otoXI2, xi = xi2, uyum = uyum2, dizMod = dizMod2, hucSav = hucSav2, rakHazir = rakHazir2, lamlar = lamlar2, bizGuc = bizGuc2, bizGucEski = bizGucEski2, takimAd = takimAd2, lig = lig2, lam = lam2, pois = pois2, pmf = pmf2, ihtimal = ihtimal2, sonrakiMac = sonrakiMac2, sirala = sirala2, tablo = tablo2, lisVar = lisVar2, enYuksekLis = enYuksekLis2, cap = cap2, repAd = repAd2, repEkle = repEkle2, xpEkle = xpEkle2, haber = haber2, kaydet = kaydet2, gider = gider2, yeni = yeni2, haftaOyna = haftaOyna2, sakat = sakat2, macBasla = macBasla2, macLam = macLam2, atan = atan2, dakika = dakika2, istH = istH2, animYari = animYari2, degistir = degistir2, degisimPanel = degisimPanel2, macBitir = macBitir2, haftaSon = haftaSon2, krediLimit = krediLimit2, krediAl = krediAl2, krediIsle = krediIsle2, kursBitir = kursBitir2, kursDurum = kursDurum2, kursKayit = kursKayit2, sezonSonu = sezonSonu2, yeniSezon = yeniSezon2, teklifKabul = teklifKabul2, olay = olay2, modal = modal2, kapat = kapat2, probBar = probBar2, logH = logH2, devreGoster = devreGoster2, ikinciYari = ikinciYari2, finalGoster = finalGoster2, oyuncuGoster = oyuncuGoster2, potGor = potGor2, guvenAd = guvenAd2, tahmin = tahmin2, fiyat = fiyat2, piyasaYenile = piyasaYenile2, secmeYenile = secmeYenile2, satinAl = satinAl2, birak = birak2, basariKontrol = basariKontrol2, spiker = spiker2, yorum = yorum2, raporGoster = raporGoster2, ozet = ozet2, finalEkran = finalEkran2, vTransfer = vTransfer2, rakRapor = rakRapor2, analizH = analizH2, ekipMaas = ekipMaas2, adayYenile = adayYenile2, iseAl = iseAl2, kov = kov2, ekipCalis = ekipCalis2, ghBedel = ghBedel2, ghKullan = ghKullan2, ghDagit = ghDagit2, oyTeklifUret = oyTeklifUret2, oyTeklifGoster = oyTeklifGoster2, sonraki = sonraki2, vEkip = vEkip2, bar1 = bar12, render = render2, macKart = macKart2, vAna = vAna2, vKadro = vKadro2, vTaktik = vTaktik2, vLig = vLig2, vKariyer = vKariyer2, vHoca = vHoca2, vPara = vPara2, vHaber = vHaber2, bagla = bagla2, baslangic = baslangic2, kaydir = kaydir2, start = start2, kaydetGuvenli = kaydetGuvenli2;
   const KEY = "kenarCizgisi2";
   const HAFTA = 20, MAC = 14, BLOK = 6, GIDER = 4500, ISU = 3e3;
   const TIERS = [

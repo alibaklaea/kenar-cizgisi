@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kc-surum" content="202612200918">
+<meta name="kc-surum" content="202612200923">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kenar Çizgisi</title>
@@ -313,31 +313,6 @@ function sahne(tip,k){
   return `<img class="px" alt="" src="${sahneOn[key]}">`;
 }
 let macTimer=null;
-function skor(d){let a=0,b=0;S.mac.log.forEach(e=>{if(e.d<d&&e.s==='gol'){if(e.k==='biz')a++;else b++}});return[a,b]}
-function animYari(d1,d2,done){
-  const M=S.mac,r=S.lig.tk[M.ri],ev=M.log.filter(e=>e.d>=d1&&e.d<=d2).sort((p,q)=>p.d-q.d);
-  let [a,b]=skor(d1),t=d1-1;
-  const ad1=M.ev?S.kulup:r.ad,ad2=M.ev?r.ad:S.kulup;
-  modal(`<div class="row" style="justify-content:space-between"><span class="mut">${TIERS[S.tier].lig} · ${d1===1?'1. YARI':'2. YARI'}</span><b class="clock" id="dk">${t<1?0:t}'</b></div>
-   <div class="stage" id="stg"></div>
-   <div class="vs"><span>${esc(ad1)}</span><b class="score" style="font-size:40px" id="sk">${M.ev?a:b} - ${M.ev?b:a}</b><span>${esc(ad2)}</span></div>
-   <div id="olay" class="mut" style="min-height:24px;text-align:center">Hakem düdüğü çaldı.</div>
-   <button id="hizli">HIZLI ▶▶</button>`);
-  const stg=document.getElementById('stg');
-  const goster=e=>{
-    const c=document.createElement('div');c.className='mc';
-    c.style.left=ri(0,50)+'%';c.style.top=ri(0,120)+'px';c.style.transform=`rotate(${ri(-6,6)}deg)`;
-    c.innerHTML=sahne(e.s||'sut',e.k||'biz');stg.appendChild(c);while(stg.children.length>7)stg.firstChild.remove();
-    if(e.s==='gol'){if(e.k==='biz')a++;else b++;const sk=document.getElementById('sk');sk.textContent=`${M.ev?a:b} - ${M.ev?b:a}`;sk.classList.remove('flash');void sk.offsetWidth;sk.classList.add('flash')}
-    const o=document.getElementById('olay');o.textContent=`${e.d}' ${e.t}`;o.style.color=e.c==='g'?'var(--g)':e.c==='r'?'var(--r)':'';
-  };
-  const bitir=()=>{clearInterval(macTimer);macTimer=null;while(ev.length)goster(ev.shift());document.getElementById('dk').textContent=d2+"'";setTimeout(done,600)};
-  const hiz=matchMedia('(prefers-reduced-motion: reduce)').matches?15:170;
-  clearInterval(macTimer);
-  macTimer=setInterval(()=>{t++;document.getElementById('dk').textContent=t+"'";while(ev.length&&ev[0].d<=t)goster(ev.shift());if(t>=d2)bitir()},hiz);
-  document.getElementById('hizli').onclick=bitir;
-}
-
 // ---------- oyuncu
 function ovr(p){const w=WT[p.poz];let s=0;for(const k in w)s+=p.st[k]*w[k];return Math.round(s)}
 function oyuncu(t,poz,yas,off=0){
@@ -525,7 +500,7 @@ function animYari(d1,d2,done){
    <div class="vs"><span>${esc(ad1)}</span><b class="score" style="font-size:40px" id="sk">${skH()}</b><span>${esc(ad2)}</span></div>
    <div id="olay" class="mut" style="min-height:24px;text-align:center">${M.t<2?'Hakem düdüğü çaldı.':'Oyun devam ediyor.'}</div>
    <div id="ist">${istH()}</div>
-   <div class="row"><button id="hizli" style="flex:1">HIZLI ▶▶</button><button class="p" id="taktik" style="flex:1">TAKTİK ⏸</button></div>`);
+   <div class="row"><button id="hizli" style="flex:1">HIZLI ▶▶</button><button class="p" id="taktik" style="flex:1">TAKTİK ❚❚</button></div>`);
   const stg=document.getElementById('stg');
   const goster=e=>{
     const c=document.createElement('div');c.className='mc';

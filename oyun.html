@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="kc-surum" content="202612200927">
+<meta name="kc-surum" content="202612200937">
 <title>Kenar Çizgisi</title>
 <meta name="claude:search" content="Kenar Çizgisi, okul takımından başlayıp ücretli lisans kurslarıyla basamak basamak profesyonel futbola yükselen bir teknik direktör kariyer oyunu. Eski telefon oyunlarını andıran piksel ekranda haftayı ek iş, antrenman ve kurs arasında bölüştürür, oyuncuların kondisyon, moral ve sakatlıklarını yüz simgelerinden izler, diziliş ve oyun tarzı seçip ihtimale dayalı maçlar oynarsın. Retro mobil futbol menajerlik simülasyonu; tasarım belgesi de içinde.">
 <style>
@@ -1217,6 +1217,11 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
     } else if (pos <= 3) {
       repEkle2(1.2 * tf);
       xpEkle2(60);
+    }
+    const prim = pos === 1 ? T.maas * 8 : pos <= 3 ? T.maas * 3 : 0;
+    if (prim) {
+      S.para += prim;
+      haber2("".concat(pos === 1 ? "Şampiyonluk" : "İlk üç", " primi: ").concat(tl(prim), " hesabına yattı."), "y");
     }
     const r0 = (_a2 = S.rapor0) != null ? _a2 : S.rep;
     S.gecmis.push({ s: S.sezon, k: S.kulup, l: T.lig, pos, bek });

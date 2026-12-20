@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kc-surum" content="202612200927">
+<meta name="kc-surum" content="202612200937">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kenar Çizgisi</title>
@@ -634,6 +634,7 @@ function sezonSonu(){
   const s=sirala(),pos=s.findIndex(t=>t.biz)+1,T=TIERS[S.tier],g=xi().reduce((a,p)=>a+ovr(p),0)/11-uyum()+(S.a.tak-10)*.2+(S.a.mac-10)*.15;
   const bek=[...S.lig.tk].sort((a,b)=>(b.biz?g:b.g)-(a.biz?g:a.g)).findIndex(t=>t.biz)+1,tf=1+S.tier*.1;
   if(pos===1){repEkle(3.5*tf);xpEkle(120)}else if(pos<=3){repEkle(1.2*tf);xpEkle(60)}
+  const prim=pos===1?T.maas*8:pos<=3?T.maas*3:0;if(prim){S.para+=prim;haber(`${pos===1?'Şampiyonluk':'İlk üç'} primi: ${tl(prim)} hesabına yattı.`,'y')}
   const r0=S.rapor0??S.rep;
   S.gecmis.push({s:S.sezon,k:S.kulup,l:T.lig,pos,bek});S.seri=pos===1?(S.seri||0)+1:0;if(S.seri>=2)haber('Rakipler üst üste gelen şampiyonluklarına karşı kesenin ağzını açtı. Gelecek sezon favoriler daha güçlü.','y');
   if(S.tier===7&&pos===1&&!S.zirve){S.zirve=true;S.final='zirve'}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kc-surum" content="202612200923">
+<meta name="kc-surum" content="202612200927">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kenar Çizgisi</title>
@@ -717,8 +717,8 @@ function oyuncuGoster(id){
   const renk=v=>v<40?'var(--r)':v<60?'var(--o)':v<75?'#7cc35b':'var(--g)';
   modal(`<div class="row" style="flex-wrap:nowrap"><div style="width:72px;height:72px;flex:none">${yuz(p).replace('class="px face"','class="px" style="width:72px;height:72px"')}</div>
    <div><h3 style="margin:0">${esc(p.ad)}</h3><div>${p.poz} · ${p.yas} yaş · GENEL <b>${ovr(p)}</b></div><div class="mut">Potansiyel ${potGor(p)} · ${p.mac} maç${p.sak?` · <span style="color:var(--r)">${p.sakT}, ${p.sak} hafta</span>`:''}</div></div></div>
-   <div class="mut">Gelişim hakkı <span class="gh">${S.gh}</span> · her + bir hak harcar${ovr(p)>=p.pot?' · <b style="color:var(--r)">potansiyel sınırında: + artık 3 hak, sınırı zorlar</b>':''}${p.up?` · <span class="up">bu hafta ▲${p.up}</span>`:''}</div>
-   <div>${STATS.map(([k,l])=>`<div class="stp"><span>${l}</span><span class="pb"><i style="width:${p.st[k]}%;background:${renk(p.st[k])}"></i></span><b>${p.st[k]}</b><button data-gh="${k}" aria-label="${l} geliştir" ${S.gh>=ghBedel(p)&&p.st[k]<99?'':'disabled'}>+</button></div>`).join('')}
+   <div class="mut">Gelişim hakkı <span class="gh">${S.gh}</span> · her + bir hak harcar${ghBedel(p)>3?' · <b style="color:var(--r)">gerçek sınırına ulaştı, daha gelişemez</b>':ovr(p)>=p.pot?' · <b style="color:var(--r)">potansiyel sınırında: + artık 3 hak, sınırı en fazla 6 puan zorlar</b>':''}${p.up?` · <span class="up">bu hafta ▲${p.up}</span>`:''}</div>
+   <div>${STATS.map(([k,l])=>`<div class="stp"><span>${l}</span><span class="pb"><i style="width:${p.st[k]}%;background:${renk(p.st[k])}"></i></span><b>${p.st[k]}</b><button data-gh="${k}" aria-label="${l} geliştir" ${ghBedel(p)<=3&&S.gh>=ghBedel(p)&&p.st[k]<99?'':'disabled'}>+</button></div>`).join('')}
    <div class="st"><span>KONDİSYON</span><span class="pb"><i style="width:${p.kond}%;background:${renk(p.kond)}"></i></span><b>${p.kond}</b></div>
    <div class="st"><span>MORAL</span><span class="pb"><i style="width:${p.moral}%;background:${renk(p.moral)}"></i></span><b>${p.moral}</b></div></div>
    <div class="mut">Şut, kontrol ve pas takım HÜCUMUNU; markaj, top kapma ve sertlik SAVUNMAYI artırır. Sertlik maçta yorulmayı da azaltır. Forvetin hücuma, defansın savunmaya katkısı en büyüktür.</div>
@@ -866,16 +866,16 @@ function ekipCalis(){
     if(R()<E.psi.sev*.04){S.kadro.forEach(q=>q.moral=cl(q.moral+8,0,100));rap.push(`${E.psi.ad} takım toplantısı yaptı: herkesin morali +8`)}}
   rap.forEach(t=>haber(t,'y'));
 }
-function ghBedel(p){return ovr(p)<p.pot?1:3}
+function ghBedel(p){if(p.pot0==null)p.pot0=p.pot;return ovr(p)<p.pot?1:p.pot<p.pot0+6?3:99}
 function ghKullan(p,k){
-  const c=ghBedel(p);if(S.gh<c||p.st[k]>=99)return false;
+  const c=ghBedel(p);if(c>3||S.gh<c||p.st[k]>=99)return false;
   p.st[k]++;S.gh-=c;if(c===3)p.pot=Math.max(p.pot,ovr(p));p.up=(p.up||0)+1;return true;
 }
 function ghDagit(){
   let d=0;
   while(S.gh>0){const c=xi().filter(p=>ovr(p)<p.pot).sort((a,b)=>(b.pot-ovr(b))-(a.pot-ovr(a)))[0];if(!c)break;
     const w=WT[c.poz],k=Object.keys(w).sort((a,b)=>w[b]-w[a]||c.st[a]-c.st[b])[d%2];if(!ghKullan(c,k))break;d++}
-  while(S.gh>=24){const c=xi().sort((a,b)=>ovr(b)-ovr(a))[d%11];if(!c)break;const w=WT[c.poz],k=Object.keys(w).sort((a,b)=>w[b]-w[a])[0];if(!ghKullan(c,k))break;d++}
+  for(const c of xi().sort((a,b)=>ovr(b)-ovr(a))){if(S.gh<24)break;const w=WT[c.poz],k=Object.keys(w).filter(x=>w[x]>0&&c.st[x]<99).sort((a,b)=>w[b]-w[a])[0];if(k&&ghKullan(c,k))d++}
   if(d)haber(`${d} gelişim hakkı ilk 11'e dağıtıldı.`);kaydet();render();
 }
 function oyTeklifUret(){
